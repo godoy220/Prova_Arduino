@@ -1,0 +1,148 @@
+# Monitor de Temperatura de Servidor
+
+## 👨‍💻 Integrantes da Equipe
+- Gabriel Godoy  
+- Felipe Fernando Correa
+- Felipe Pelentil
+
+
+---
+
+## 🎯 Objetivo do Projeto
+O objetivo deste projeto é simular um **sistema de monitoramento de temperatura para uma sala de servidores**, utilizando um Arduino UNO e sensores básicos.
+
+Quando a temperatura ultrapassa o limite ajustado pelo usuário, o sistema:
+
+- Ativa um **alarme sonoro** (buzzer)  
+- Indica o alerta visualmente através de um **LED RGB vermelho**  
+- Permite que o operador **desligue o alarme** por meio de um botão
+
+Este sistema representa um protótipo funcional de monitoramento térmico em ambientes críticos.
+
+---
+
+## 🧩 Componentes Utilizados
+
+| Componente | Quantidade | Função |
+|-----------|------------|--------|
+| Arduino UNO | 1 | Microcontrolador |
+| Sensor DHT11 (4 pinos) | 1 | Mede temperatura e umidade (usamos apenas temperatura) |
+| Potenciômetro 10kΩ | 1 | Ajuste do limite de temperatura |
+| LED RGB (comum cátodo) | 1 | Indicação visual (verde = normal, vermelho = crítico) |
+| Resistores 220Ω ou 330Ω | 3 | Para limitar corrente nos pinos R, G e B do LED |
+| Buzzer | 1 | Emite alarme quando há sobreaquecimento |
+| Botão (push button) | 1 | Desliga o alarme |
+| Protoboard | 1 | Montagem do circuito |
+| Jumpers | Vários | Conexões |
+
+---
+
+## 💰 Custo Estimado do Projeto
+
+| Item | Custo Médio |
+|------|-------------|
+| Arduino UNO | R$ 60,00 |
+| DHT11 | R$ 12,00 |
+| Potenciômetro | R$ 3,00 |
+| LED RGB | R$ 2,00 |
+| Resistores | R$ 2,00 |
+| Buzzer | R$ 4,00 |
+| Botão | R$ 1,00 |
+| Protoboard | R$ 20,00 |
+| Jumpers | R$ 8,00 |
+
+**Custo total aproximado: R$ 112,00**
+
+---
+
+## 🔌 Esquema de Montagem
+
+### 🟦 **DHT11 (4 pinos — versão crua)**
+Ordem dos pinos (vista de frente):
+
+[ VCC ] [ DATA ] [ NC ] [ GND ]
+1 2 3 4
+
+- **Pino 1 (VCC)** → 3.3V  
+- **Pino 2 (DATA)** → pino analógico **A1** do Arduino  
+- **Pino 3 (NC)** → Não conecta  
+- **Pino 4 (GND)** → GND  
+
+---
+
+### 🎚️ **Potenciômetro (10kΩ)**
+
+- Terminal esquerdo → 5V  
+- Terminal direito → GND  
+- Terminal central → A0  
+- Define o **limite de temperatura** entre **20°C e 40°C**
+
+---
+
+### 🟪 **Botão (push button)**
+
+- Uma perna → pino digital **2**  
+- Outra perna → GND  
+- Código usa **INPUT_PULLUP**  
+  - Pressionado → LOW (0)  
+  - Solto → HIGH (1)
+
+Função: **desliga o alarme**.
+
+---
+
+### 🌈 **LED RGB (comum cátodo)**
+
+- Pino maior (cátodo) → GND  
+- Pino R → pino 11 + resistor 220/330Ω  
+- Pino G → pino 10 + resistor 220/330Ω  
+- Pino B → pino 9 + resistor 220/330Ω  
+
+Indicações:
+
+| Cor | Estado |
+|-----|--------|
+| Verde | Temperatura abaixo do limite |
+| Vermelho | Temperatura acima do limite |
+
+---
+
+### 🔔 **Buzzer**
+
+- Pino positivo → **A2**  
+- Pino negativo → GND  
+
+Liga quando há sobreaquecimento.
+
+---
+
+## 📸 Fotos ou GIFs do Sistema Montado
+
+*(Adicionar aqui imagens do circuito real ou da simulação)*
+
+Exemplo:
+
+<img src="Mídia (5).jpg" alt="Foto da placa">
+
+<gif src="MicrosoftTeams-video-_1_.gif" alt="Gif do funcionamento do projeto">
+
+---
+
+## 📝 Funcionamento Geral
+
+1. O **DHT11** mede a temperatura ambiente continuamente.  
+2. O usuário ajusta um **limite de alerta** usando o potenciômetro.  
+3. Se a temperatura subir acima do limite:
+   - LED RGB fica **vermelho**
+   - O buzzer **toca**  
+   - O sistema entra em estado de **alarme ativo**
+4. O operador pode **desligar o alarme** pressionando o botão.  
+5. Se a temperatura voltar ao normal, o LED retorna para a cor **verde**.
+
+---
+
+## ✔ Tecnologias Utilizadas
+- Arduino Uno  
+- Linguagem C/C++  
+- Biblioteca DHT (Adafruit)  
+- Eletrônica básica  
